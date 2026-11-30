@@ -6,7 +6,8 @@
 // inconnues d'une ancienne sauvegarde sont conservées. Clé facultative « magic » (1 à 3) :
 // bonus magique d'une armure ou d'un bouclier. Clé facultative « magic_rarity » : rareté d'un
 // autre objet magique (cape, anneau… : son bonus à la CA est déjà sa magie) ; elle ne change pas
-// la CA, seulement l'aspect de la ligne (pastille ✦ et décors, js/rules/armors.js).
+// la CA. La ligne prend alors l'aspect d'un objet magique selon ce bonus, comme une armure +1 à
+// +3 (pastille « +1 », « +2 »… ; magicItemLook, js/rules/armors.js).
 // Colonne CA : calculée, jamais saisie. Elle montre ce que la ligne apporte (« 18 », « +3 ») ;
 // le calcul s'affiche dans une bulle au toucher ou au survol. Le type, la valeur de base (clé
 // « ca ») et le bonus magique se règlent avec l'engrenage ; pour une armure du manuel, type et
@@ -31,7 +32,7 @@ import {
     ARMOR_TYPES, searchArmorCatalogue, searchArmorChoices, armorRowFromCatalogue, armorRowFromChoice, isArmorOther,
     armorWarnings, armorTraining, isBlankArmor, armorBaseText, armorBubbleText,
     armorMagicBonus, armorCanBeMagic, withArmorMagic, ARMOR_MAGIC_MAX, armorLine, catalogueArmor, catalogueArmorClass,
-    MAGIC_RARITIES, armorMagicRarity, magicRarityInfo, withArmorRarity
+    MAGIC_RARITIES, armorMagicRarity, magicItemLook, withArmorRarity
 } from '../rules/armors.js';
 import { armorPickerGroups, ARMOR_PICKER_OTHER } from '../rules/armor-picker.js';
 import { EQUIPMENT_DATA } from '../data/equipment.js';
@@ -61,10 +62,11 @@ const WATCHED_KEYS = new Set([
 /** Les dons atteints (feat_<N> ; feat_0 selon l'espèce) changent la Dex max des armures intermédiaires */
 const isWatched = (key) => WATCHED_KEYS.has(key) || key.startsWith('feat_');
 
-/** Palier magique d'une ligne : bonus d'une armure ou d'un bouclier, sinon rareté d'un objet magique */
+/** Palier magique d'une ligne : bonus magique d'une armure ou d'un bouclier, sinon bonus à la CA
+ *  d'un objet magique par nature (cape, anneau…) */
 function rowMagicLevel(row) {
     if (armorCanBeMagic(row)) return magicLevel(armorMagicBonus(row));
-    return magicRarityInfo(armorMagicRarity(row))?.level ?? 0;
+    return magicItemLook(row)?.level ?? 0;
 }
 
 const COLUMN_COUNT = 10;
@@ -248,7 +250,7 @@ export function initArmors({ root, store, setStatus }) {
             el('label', { for: `${id}-rarity`, text: 'Objet magique' }), raritySelect,
             el('small', {
                 class: 'weapons-config-help',
-                text: "Cape, anneau… : leur bonus à la CA est déjà leur magie. La rareté ne change pas la CA, seulement l'aspect de la ligne."
+                text: "Cape, anneau… : leur bonus à la CA est déjà leur magie, la rareté ne le change pas. La ligne brille selon ce bonus, comme une armure +1, +2 ou +3."
             }));
         const preview = el('p', { class: 'armor-config-preview', 'aria-live': 'polite' });
 
@@ -597,23 +599,24 @@ export function initArmors({ root, store, setStatus }) {
 
             controls.config.hidden = blank;
             const magic = armorCanBeMagic(row) ? magicLevel(armorMagicBonus(row)) : 0;
-            const rarity = magic ? null : magicRarityInfo(armorMagicRarity(row));
+            const look = magic ? null : magicItemLook(row);
             controls.config.setAttribute('aria-label',
                 `Réglages de ${label ? `« ${label} »` : `l'armure (ligne ${i + 1})`}`
-                + (magic ? `, bonus magique +${magic}` : rarity ? `, objet magique ${rarity.label}` : ''));
+                + (magic ? `, bonus magique +${magic}` : look ? `, objet magique ${look.rarity.label}` : ''));
             const shield = line.category === 'shield';
             // Équipée mais pas comptée (autre armure retenue, bouclier non maîtrisé) : la note le dit
             let where;
             if (status === 'counted') where = ' (déjà compté dans la CA de la fiche)';
             else if (row.equipped === true && result.note) where = ` (${result.note.replace(/\.$/, '')})`;
             else where = shield ? ' quand il est équipé' : ' quand elle est équipée';
-            if (rarity) {
-                // Objet magique par nature : sa magie est déjà dans sa CA, la pastille montre ✦
+            if (look) {
+                // Objet magique par nature : sa magie est déjà dans sa CA ; aspect et pastille
+                // suivent ce bonus (« +1 », « +2 »…), comme une armure magique
                 const counted = line.kind === 'none' ? 'ne change pas la CA de la fiche'
                     : `son ${line.display} à la CA est sa magie, déjà compté`;
-                setMagic(magicParts, tr, blank ? 0 : rarity.level, {
+                setMagic(magicParts, tr, blank ? 0 : look.level, {
                     label: `Objet ${label ? `« ${label} »` : `ligne ${i + 1}`}`,
-                    effect: counted, face: '✦', what: `objet magique ${rarity.label}`
+                    effect: counted, face: look.face, what: `objet magique ${look.rarity.label}`
                 });
             } else {
                 setMagic(magicParts, tr, blank ? 0 : magic, {

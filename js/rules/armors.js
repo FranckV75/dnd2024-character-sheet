@@ -11,13 +11,15 @@
 // Objets magiques par nature (cape, anneau, robe… ; demande de Franck du 25/11/2026) : leur bonus
 // à la CA EST leur magie, déjà compté. Ils ne reçoivent jamais de bonus magique en plus : une
 // rareté (clé facultative « magic_rarity » de la ligne, ou celle de l'entrée « Autres » reconnue)
-// leur donne seulement l'aspect d'un objet magique (armorMagicRarity, MAGIC_RARITIES).
+// en fait des objets magiques (armorMagicRarity, MAGIC_RARITIES). Leur aspect suit le bonus
+// qu'ils donnent à la CA, comme une arme ou une armure +1 à +3 (magicItemLook ; demande de
+// Franck du 30/11/2026).
 // =============================================================================
 
 import { EQUIPMENT_DATA } from '../data/equipment.js';
 import { ARMOR_OTHERS } from '../data/armor-others.js';
 import { EMPTY_ARMOR } from '../state/schema.js';
-import { armorCategory, armorMagicBonus, armorCanBeMagic, parseNumber } from './character.js';
+import { armorCategory, armorMagicBonus, armorCanBeMagic, armorBaseValue, parseNumber } from './character.js';
 import { plainText } from './plain-text.js';
 export { armorMagicBonus, armorCanBeMagic, ARMOR_MAGIC_MAX, armorLine, catalogueArmor } from './character.js';
 
@@ -52,15 +54,18 @@ export function withArmorMagic(row, magic) {
 
 /**
  * Raretés d'un objet magique qui n'est ni une armure ni un bouclier (DMG 2024) : clé enregistrée
- * dans « magic_rarity », nom affiché, palier des décors (js/ui/magic.js). Les paliers suivent ceux
- * des armures magiques du DMG 2024 : une armure +1 est rare, +2 très rare, +3 légendaire.
+ * dans « magic_rarity » et nom affiché. La rareté dit que l'objet est magique (et le nomme dans
+ * le message de sa pastille) ; son aspect suit son bonus à la CA (magicItemLook).
  */
 export const MAGIC_RARITIES = Object.freeze([
-    Object.freeze({ id: 'uncommon', label: 'peu commun', level: 1 }),
-    Object.freeze({ id: 'rare', label: 'rare', level: 1 }),
-    Object.freeze({ id: 'very_rare', label: 'très rare', level: 2 }),
-    Object.freeze({ id: 'legendary', label: 'légendaire', level: 3 })
+    Object.freeze({ id: 'uncommon', label: 'peu commun' }),
+    Object.freeze({ id: 'rare', label: 'rare' }),
+    Object.freeze({ id: 'very_rare', label: 'très rare' }),
+    Object.freeze({ id: 'legendary', label: 'légendaire' })
 ]);
+
+/** Palier le plus haut des décors (js/ui/magic.js : +1 éveillé, +2 enchanté, +3 légendaire) */
+const LOOK_MAX = 3;
 
 /** Valeur de « magic_rarity » qui retire l'aspect magique d'un objet reconnu dans la liste */
 export const NOT_MAGIC = 'none';
@@ -84,9 +89,27 @@ export function armorMagicRarity(row, others = ARMOR_OTHERS) {
     return entry?.kind === 'objet' && rarityOf(entry.rarity) ? entry.rarity : '';
 }
 
-/** Rareté connue : son nom (« peu commun ») et le palier de ses décors ; null sinon */
+/** Rareté connue : son id et son nom (« peu commun ») ; null sinon */
 export function magicRarityInfo(id) {
     return rarityOf(id);
+}
+
+/**
+ * Aspect d'un objet magique par nature (cape, anneau…), comme une arme ou une armure magique :
+ * les décors suivent le bonus qu'il donne à la CA (+1 éveillé, +2 enchanté, +3 et plus
+ * légendaire) et la pastille montre ce bonus (« +1 », « +5 » pour la Robe de l'archimage). Sans
+ * bonus fixe positif (type Maîtrise ou aucun, bonus négatif) : premier palier, pastille « ✦ ».
+ * Ne change jamais la CA (le bonus y est déjà compté). null : pas un objet magique par nature.
+ * @param {Object} row - ligne de dynamic_armors
+ * @param {Array<Object>} [others]
+ * @returns {{ rarity: { id: string, label: string }, level: number, face: string } | null}
+ */
+export function magicItemLook(row, others = ARMOR_OTHERS) {
+    const rarity = rarityOf(armorMagicRarity(row, others));
+    if (!rarity) return null;
+    const bonus = armorCategory(row) === 'bonus' ? armorBaseValue(row) : 0;
+    if (bonus >= 1) return { rarity, level: Math.min(bonus, LOOK_MAX), face: `+${bonus}` };
+    return { rarity, level: 1, face: '✦' };
 }
 
 /**

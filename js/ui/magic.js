@@ -12,7 +12,7 @@
 //
 // Seul le réglage « Bonus magique » compte (jamais le nom saisi) ; rien n'est écrit dans la
 // fiche. Objet magique par nature (cape, anneau… du tableau des armures, dont le bonus EST la
-// magie) : même aspect selon sa rareté, avec une pastille « ✦ » au lieu d'un « +N »
+// magie) : même aspect selon ce bonus ; sans bonus fixe, pastille « ✦ » au lieu d'un « +N »
 // (options face et what de setMagic). Animations coupées (appareil ou bouton « Animations », motion-pref.js) : rien ne
 // bouge, les ors, cadres et runes restent. Les décors (calques sans effet sur la mise en page)
 // ne sont créés que pour une ligne magique.

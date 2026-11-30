@@ -17,7 +17,7 @@ import {
     ARMOR_TYPES, armorRowFromOther, armorRowFromChoice, armorRowFromCatalogue, isArmorOther, isArmorListComment,
     searchArmorChoices, searchArmorCatalogue, armorWarnings, isBlankArmor,
     armorBaseText, armorOtherOfRow, armorBubbleText, ARMOR_REMINDER_FORMULA, ARMOR_TWICE_SPELL, ARMOR_TWICE_ITEM,
-    MAGIC_RARITIES, NOT_MAGIC, armorMagicRarity, magicRarityInfo, withArmorRarity
+    MAGIC_RARITIES, NOT_MAGIC, armorMagicRarity, magicRarityInfo, withArmorRarity, magicItemLook
 } from '../js/rules/armors.js';
 import { ARMOR_PICKER_GROUPS, ARMOR_PICKER_OTHER, armorPickerGroups } from '../js/rules/armor-picker.js';
 
@@ -534,9 +534,8 @@ describe('Objets magiques par nature : rareté, jamais de bonus en plus (demande
             ['Anneau de protection', 'rare'], ['Cape de protection', 'uncommon'], ['Bracelets de défense', 'rare'],
             ['Pierre de Ioun de protection', 'rare'], ["Robe de l'archimage", 'legendary']
         ]);
-        // Paliers des décors, comme les armures magiques du DMG 2024 (+1 rare, +2 très rare, +3 légendaire)
-        assert.deepEqual(MAGIC_RARITIES.map((rarity) => [rarity.id, rarity.level]),
-            [['uncommon', 1], ['rare', 1], ['very_rare', 2], ['legendary', 3]]);
+        assert.deepEqual(MAGIC_RARITIES.map((rarity) => [rarity.id, rarity.label]),
+            [['uncommon', 'peu commun'], ['rare', 'rare'], ['very_rare', 'très rare'], ['legendary', 'légendaire']]);
         assert.equal(magicRarityInfo('rare').label, 'rare');
         assert.equal(magicRarityInfo('mythique'), null);
     });
@@ -590,5 +589,40 @@ describe('Objets magiques par nature : rareté, jamais de bonus en plus (demande
         assert.equal(isBlankArmor({ ...EMPTY_ARMOR, magic_rarity: NOT_MAGIC }), true);
         const row = { ...armorRowFromOther(other('Bracelets de défense')), equipped: true };
         assert.deepEqual(migrateCharacter({ dynamic_armors: [row] }).character.dynamic_armors, [row]);
+    });
+});
+
+describe('Aspect des objets magiques par nature : selon leur bonus à la CA, comme les armes (demande de Franck, 30/11/2026)', () => {
+    const look = (row) => {
+        const result = magicItemLook(row);
+        return result && [result.level, result.face, result.rarity.id];
+    };
+
+    test('Cape, anneau, pierre +1 : premier palier ; bracelets +2 : deuxième ; robe +5 : légendaire', () => {
+        assert.deepEqual(look(armorRowFromOther(other('Cape de protection'))), [1, '+1', 'uncommon']);
+        assert.deepEqual(look(armorRowFromOther(other('Anneau de protection'))), [1, '+1', 'rare']);
+        assert.deepEqual(look(armorRowFromOther(other('Pierre de Ioun de protection'))), [1, '+1', 'rare']);
+        assert.deepEqual(look(armorRowFromOther(other('Bracelets de défense'))), [2, '+2', 'rare']);
+        assert.deepEqual(look(armorRowFromOther(other("Robe de l'archimage"))), [3, '+5', 'legendary']);
+    });
+
+    test('La rareté ne change pas l\'aspect : seul le bonus compte', () => {
+        const amulet = { ...EMPTY_ARMOR, name: 'Amulette', type: 'Bonus', ca: '+3' };
+        assert.deepEqual(look({ ...amulet, magic_rarity: 'uncommon' }), [3, '+3', 'uncommon']);
+        assert.deepEqual(look({ ...amulet, ca: '+1', magic_rarity: 'legendary' }), [1, '+1', 'legendary']);
+    });
+
+    test('Sans bonus fixe positif (Maîtrise, aucun type, bonus négatif) : premier palier, pastille ✦', () => {
+        const base = { ...EMPTY_ARMOR, name: 'Talisman', magic_rarity: 'rare' };
+        assert.deepEqual(look({ ...base, type: 'Maîtrise' }), [1, '✦', 'rare']);
+        assert.deepEqual(look({ ...base, type: 'none' }), [1, '✦', 'rare']);
+        assert.deepEqual(look({ ...base, type: 'Bonus', ca: '-1' }), [1, '✦', 'rare']);
+    });
+
+    test('Pas magique, sort, armure ou bouclier : aucun aspect d\'objet par nature', () => {
+        assert.equal(magicItemLook({ ...EMPTY_ARMOR, name: 'Amulette', type: 'Bonus', ca: '+1' }), null);
+        assert.equal(magicItemLook(armorRowFromOther(other('Bouclier de la foi'))), null);
+        assert.equal(magicItemLook({ ...worn('Armure de cuir'), magic_rarity: 'rare' }), null);
+        assert.equal(magicItemLook(withArmorRarity(armorRowFromOther(other('Cape de protection')), '')), null);
     });
 });

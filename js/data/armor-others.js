@@ -35,9 +35,9 @@
 //   rarity  : (objets seulement, obligatoire) rareté du Dungeon Master's Guide 2024 :
 //             'uncommon' (peu commun), 'rare', 'very_rare' (très rare), 'legendary' (légendaire).
 //             Ces objets sont magiques par nature : leur bonus à la CA EST leur magie, déjà compté
-//             dans « value ». La rareté ne change pas la CA : elle donne seulement à la ligne
-//             l'aspect d'un objet magique (pastille ✦ et décors, comme une armure +1 à +3 ;
-//             MAGIC_RARITIES, js/rules/armors.js). Elle est écrite dans la ligne choisie
+//             dans « value ». La rareté ne change pas la CA : elle fait de la ligne un objet
+//             magique, dont l'aspect suit ce bonus comme une armure +1 à +3 (pastille « +1 »,
+//             décors ; magicItemLook, js/rules/armors.js). Elle est écrite dans la ligne choisie
 //             (clé facultative « magic_rarity ») : la ligne reste magique si le joueur change
 //             ensuite son commentaire. Sans effet pour une entrée de type armure ou bouclier
 //             (leur magie, c'est le « Bonus magique » de l'engrenage).
