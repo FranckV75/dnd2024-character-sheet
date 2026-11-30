@@ -2,6 +2,17 @@
 
 Toutes les modifications notables du projet sont documentées dans ce fichier. Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/).
 
+## [4.51.1] - 2026-11-30 (aspect des objets magiques selon leur bonus)
+Pas encore publiée. Demande de Franck (30/11/2026) : comme pour les armes magiques, adapter
+l'aspect des objets magiques défensifs au bonus qu'ils donnent.
+### Changed
+- `magicItemLook` (`js/rules/armors.js`) : décors d'une cape, d'un anneau… selon leur bonus à la
+  CA (+1, +2, +3 et plus), pastille qui montre ce bonus (« +1 », « +5 » pour la Robe de
+  l'archimage) ; « ✦ » et premier palier sans bonus fixe positif. La rareté ne fixe plus le
+  palier (champ `level` retiré de `MAGIC_RARITIES`) : elle dit que l'objet est magique et reste
+  nommée dans le message de la pastille. CA inchangée.
+- Aide de la roue dentée (« Objet magique ») ; entrée « Nouveautés ».
+
 ## [4.51.0] - 2026-11-26 (objets « Autres » magiques)
 Publiée le 28/11/2026 avec l'accord de Franck (« Publie »). Demande de Franck (25/11/2026) : la cape, l'anneau… du tableau des armures
 doivent pouvoir être magiques ; précision de Franck : ils le sont par nature, leur bonus à la CA

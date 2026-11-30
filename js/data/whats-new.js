@@ -13,6 +13,14 @@
 /** @type {ReadonlyArray<{ version: string, items: ReadonlyArray<string> }>} */
 export const WHATS_NEW = Object.freeze([
     {
+        version: '4.51.1',
+        items: [
+            "Armures : une cape, un anneau ou une robe magique brille maintenant selon le bonus qu'il donne à la CA, comme une arme ou une armure magique : +1, +2, puis le plus bel aspect à partir de +3.",
+            "Sa pastille montre ce bonus (« +1 » pour la cape de protection, « +2 » pour les bracelets de défense, « +5 » pour la robe de l'archimage). La CA ne change pas : ce bonus était déjà compté.",
+            "La rareté de l'objet (peu commun, rare…) reste écrite quand on touche la pastille."
+        ]
+    },
+    {
         version: '4.51.0',
         items: [
             "Armures : la cape et l'anneau de protection, les bracelets de défense, la pierre de Ioun et la robe de l'archimage ont maintenant l'aspect d'un objet magique, avec la pastille ✦ et les décors dorés.",

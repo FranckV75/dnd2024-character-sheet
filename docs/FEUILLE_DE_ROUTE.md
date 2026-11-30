@@ -112,9 +112,10 @@ Choix à confirmer par Franck : « tromperie » du guide lue comme Double illuso
 d'arme (le guide est écrit pour l'ancienne édition) et seulement lancé.
 Fait en 4.51.0 (26/11/2026, publiée le 28/11/2026) : ~~objets « Autres » magiques~~ (cape, anneau,
 bracelets, pierre de Ioun, robe : aspect magique selon leur rareté du DMG 2024, CA inchangée ;
-une ligne écrite à la main reçoit une rareté par la roue dentée). Choix à confirmer par Franck :
-paliers des décors (peu commun et rare : comme +1 ; très rare : +2 ; légendaire : +3), pastille
-« ✦ » au lieu d'un « +N ».
+une ligne écrite à la main reçoit une rareté par la roue dentée). Fait en 4.51.1 (30/11/2026, pas
+encore publiée, demande de Franck) : ~~aspect selon le bonus à la CA, comme les armes~~ (cape +1,
+bracelets +2, robe +5 au plus bel aspect ; pastille « +1 », « +2 », « +5 » ; « ✦ » sans bonus
+fixe).
 Étude faite le 23/11/2026 : ~~explications des options~~ (`docs/etudes/EXPLICATIONS.md`,
 proposition, rien n'est déployé ; Franck choisit ce qui est utile). Laissés de côté par Franck
 le 23/11/2026 : suites du mode Odyssée (choix de la campagne dans « Nouvelle fiche », exemples
