@@ -3,7 +3,7 @@
 Toutes les modifications notables du projet sont documentées dans ce fichier. Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/).
 
 ## [4.51.1] - 2026-11-30 (aspect des objets magiques selon leur bonus)
-Pas encore publiée. Demande de Franck (30/11/2026) : comme pour les armes magiques, adapter
+Publiée le 03/12/2026 avec l'accord de Franck (« Publie »). Demande de Franck (30/11/2026) : comme pour les armes magiques, adapter
 l'aspect des objets magiques défensifs au bonus qu'ils donnent.
 ### Changed
 - `magicItemLook` (`js/rules/armors.js`) : décors d'une cape, d'un anneau… selon leur bonus à la

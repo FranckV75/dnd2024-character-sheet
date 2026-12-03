@@ -12,8 +12,10 @@ en fin de session :
 
 ## En ce moment
 
-- **En ligne** : version **4.51.0**, publiée le 28/11/2026 avec l'accord de Franck (« Publie »),
-  vérifiée en ligne (0 erreur console) : objets « Autres » magiques (cape, anneau, bracelets,
+- **En ligne** : version **4.51.1**, publiée le 03/12/2026 avec l'accord de Franck (« Publie »),
+  vérifiée en ligne (0 erreur console) : l'aspect des objets magiques défensifs suit leur bonus à
+  la CA, comme les armes (pastille « +1 », « +2 », « +5 »). Avant elle, la **4.51.0** (28/11/2026) :
+  objets « Autres » magiques (cape, anneau, bracelets,
   pierre de Ioun, robe : pastille ✦ et décors selon leur rareté, CA inchangée ; rareté réglable
   par la roue dentée pour un objet écrit à la main). Elle emporte aussi deux changements techniques sans effet pour les joueurs
   (vérification GitHub sous Node 24, serveur de travail).
@@ -34,9 +36,6 @@ en fin de session :
   En attente : les décisions sur la 4.48.0 (choix prudents faits sans Franck), la 4.44.0 et la
   4.45.0, point 3 de `docs/FEUILLE_DE_ROUTE.md`. Étude `docs/etudes/EXPLICATIONS.md` à lire
   par Franck (rien de déployé).
-- **Prête, pas publiée** : version **4.51.1** (30/11/2026) : l'aspect de ces objets suit leur
-  bonus à la CA, comme les armes (demande de Franck) ; pastille « +1 », « +2 », « +5 ». Attend le
-  « Publie » de Franck.
 - **Suite** : multiclassage (attend les réponses de Franck), ou une idée du point 3. Laissés de
   côté par Franck le 23/11/2026 : suites du mode Odyssée, bilans des autres joueurs.
 - **Serveur de travail** : `npm run dev` n'écoute plus que l'ordinateur (127.0.0.1 et ::1) et ne
@@ -61,7 +60,7 @@ en fin de session :
 
 ### À vérifier par Franck (reste : l'iPad de Patricia)
 
-À voir sur tablette quand la 4.51.1 sera en ligne (Android, PC, et iPad de Patricia) :
+À voir sur tablette maintenant que la 4.51.1 est en ligne (Android, PC, et iPad de Patricia) :
 - Armures : Cape de protection pastille « +1 », Bracelets de défense « +2 » (cadre doré), Robe de
   l'archimage « +5 » (runes et frise). La CA de la fiche ne change pas.
 - La fenêtre « Nouveautés de la version 4.51.1 » s'affiche une fois et se lit en entier.
@@ -186,7 +185,7 @@ Ordre décidé le 11/11/2026 (détail dans `docs/FEUILLE_DE_ROUTE.md`) :
 
 ## Sessions
 
-### 30/11/2026 — Objets magiques défensifs : aspect selon leur bonus, comme les armes (4.51.1, pas publiée)
+### 30/11/2026 — Objets magiques défensifs : aspect selon leur bonus, comme les armes (4.51.1, publiée le 03/12/2026)
 
 - Question de Franck : adapter le style au bonus donné, comme pour les armes magiques. Fait : les
   décors suivent le bonus à la CA (+1, +2, +3 et plus) et la pastille le montre ; la rareté reste
