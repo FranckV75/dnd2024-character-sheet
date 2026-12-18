@@ -19,6 +19,7 @@ import { DD_RULES } from '../data/dd-rules.js';
 import { FEAT_SLOT_ORDER, HUMAN_FEAT_SLOT, STYLE_FEAT_SLOT, CLASS_FEAT_SLOTS, featSlotLevel } from '../state/schema.js';
 import { classSlug } from './identity.js';
 import { plainText } from './plain-text.js';
+import { subclassId } from './subclass-id.js';
 
 const FEAT_KEY = /^feat_(\d+)$/;
 
@@ -85,14 +86,10 @@ export function classOf(character) {
     return classSlug(plainText(character?.char_class));
 }
 
-/** Sous-classe du personnage (identifiant de DD_RULES.subclasses, ex. 'champion') ; '' si inconnue */
+/** Sous-classe du personnage (identifiant de DD_RULES.subclasses, ex. 'champion') ; '' si inconnue.
+ *  Même lecture que le reste de la fiche (accents, ancien HTML, classe du personnage) : subclassId. */
 export function subclassOf(character) {
-    const clean = plainText(character?.char_subclass).toLowerCase();
-    if (!clean) return '';
-    for (const [slug, sub] of Object.entries(DD_RULES.subclasses)) {
-        if (slug === clean || DD_RULES.namesOf(sub).some((name) => name.toLowerCase() === clean)) return slug;
-    }
-    return '';
+    return subclassId(character?.char_subclass, classOf(character));
 }
 
 /**

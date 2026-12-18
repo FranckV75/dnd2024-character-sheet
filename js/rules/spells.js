@@ -16,6 +16,7 @@
 import { DD_RULES } from '../data/dd-rules.js';
 import { ELEMENTS } from './feat-choices.js';
 import { plainText as toPlainText } from './plain-text.js';
+import { subclassId } from './subclass-id.js';
 
 /** Classes proposées dans le filtre de classe du grimoire (identifiants de la base de sorts) */
 export const SPELL_CLASS_OPTIONS = [
@@ -608,16 +609,11 @@ export const SUBCLASS_SPELLCASTING = { eldritch_knight: 3, arcane_trickster: 3 }
  * @returns {{ slug: string, nameFr: string, level: number } | null}
  */
 function spellcastingSubclass(subclass, classSlug) {
-    const wanted = normalizeText(subclass);
-    if (!wanted) return null;
-    for (const [slug, level] of Object.entries(SUBCLASS_SPELLCASTING)) {
-        const info = DD_RULES.subclasses?.[slug];
-        if (!info || (classSlug && info.class !== classSlug)) continue;
-        if ([slug, ...DD_RULES.namesOf(info)].some(name => normalizeText(name) === wanted)) {
-            return { slug, nameFr: info.nameFr, level };
-        }
-    }
-    return null;
+    // Même lecture que le reste de la fiche (js/rules/subclass-id.js)
+    const slug = subclassId(subclass, classSlug);
+    const level = SUBCLASS_SPELLCASTING[slug];
+    const info = DD_RULES.subclasses?.[slug];
+    return level && info ? { slug, nameFr: info.nameFr, level } : null;
 }
 
 /**

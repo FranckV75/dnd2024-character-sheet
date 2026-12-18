@@ -24,53 +24,16 @@ import { wildMagicNotes } from './wild-magic.js';
 import { speciesNotes } from './species.js';
 import { classReminderNotes } from './class-reminders.js';
 import { signed } from './numbers.js';
-import { plainText } from './plain-text.js';
+import { foldName, subclassId } from './subclass-id.js';
 
 /** Texte brut (les anciennes sauvegardes peuvent contenir du HTML), sans accents ni majuscules */
-function fold(value) {
-    return plainText(value, { spaced: true })
-        .normalize('NFD').replace(/[̀-ͯ]/g, '')
-        .replace(/[’']/g, "'")
-        .replace(/\s+/g, ' ')
-        .toLowerCase().trim();
-}
-
+const fold = foldName;
 
 // -----------------------------------------------------------------------------
-// Sous-classe
+// Sous-classe : reconnue par js/rules/subclass-id.js (une seule façon pour toute la fiche)
 // -----------------------------------------------------------------------------
 
-/**
- * Mots qui suffisent à reconnaître une sous-classe saisie librement (anciennes fiches :
- * « Draconique », « Danse ») ; seulement pour les sous-classes dont la fiche calcule quelque chose.
- */
-const SUBCLASS_KEYWORDS = {
-    draconic_sorcery: { class: 'sorcerer', pattern: /draconi/ },
-    // « danse », pas « dans » (une saisie libre contenant « dans » n'est pas la Danse)
-    college_of_dance: { class: 'bard', pattern: /\bdanse\b|\bdance\b/ },
-    college_of_valor: { class: 'bard', pattern: /vaillance|valou?r/ }
-};
-
-/**
- * Identifiant de la sous-classe (clé de DD_RULES.subclasses) à partir du texte enregistré :
- * nom français du menu (« Sorcellerie Draconique »), nom anglais ou identifiant, sans tenir compte
- * des accents, des majuscules ni du HTML des anciennes sauvegardes.
- * @param {string} text - character.char_subclass
- * @param {string} [classSlug] - classe du personnage : une sous-classe d'une autre classe est ignorée
- * @returns {string} ex. 'draconic_sorcery' ; '' si inconnue
- */
-export function subclassId(text, classSlug = '') {
-    const clean = fold(text);
-    if (!clean) return '';
-    const fits = (sub) => !classSlug || sub.class === classSlug;
-    for (const [slug, sub] of Object.entries(DD_RULES.subclasses)) {
-        if (fits(sub) && [slug.replace(/_/g, ' '), ...DD_RULES.namesOf(sub)].some(name => fold(name) === clean.replace(/_/g, ' '))) return slug;
-    }
-    for (const [slug, rule] of Object.entries(SUBCLASS_KEYWORDS)) {
-        if ((!classSlug || rule.class === classSlug) && rule.pattern.test(clean)) return slug;
-    }
-    return '';
-}
+export { subclassId };
 
 // -----------------------------------------------------------------------------
 // Sauvegardes et compétences
