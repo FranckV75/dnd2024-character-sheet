@@ -81,6 +81,10 @@ describe('Petites règles', () => {
         assert.equal(friendlyError({ message: 'JWT expired' }), 'session expirée, reconnectez-vous');
         assert.match(friendlyError(new TypeError('Cannot read properties of null (reading \'id\')')), /erreur interne/);
         assert.equal(friendlyError({ message: '<b>Oops</b>' }), 'Oops');
+        // Limites de la base (supabase/limits.sql)
+        assert.match(friendlyError({ message: 'new row for relation "characters" violates check constraint "characters_data_size"' }), /trop lourde.*1 Mo/);
+        assert.match(friendlyError({ message: 'characters_limit_per_user: 50 fiches par compte au plus' }), /^50 fiches au plus/);
+        assert.match(friendlyError({ message: 'violates check constraint "characters_name_length"' }), /120 caractères/);
     });
 });
 

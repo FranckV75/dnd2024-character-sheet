@@ -281,6 +281,10 @@ export function friendlyError(error) {
         return 'pas de connexion Internet';
     }
     if (/jwt|token|not authenticated|401/i.test(raw)) return 'session expirée, reconnectez-vous';
+    // Limites de la base (supabase/limits.sql) : la fiche reste enregistrée dans le navigateur
+    if (/characters_data_size/i.test(raw)) return 'fiche trop lourde pour le compte (1 Mo au plus), elle reste dans ce navigateur';
+    if (/characters_limit_per_user/i.test(raw)) return '50 fiches au plus par compte : supprimez-en une pour enregistrer celle-ci en ligne';
+    if (/characters_name_length/i.test(raw)) return 'nom de personnage trop long pour le compte (120 caractères au plus)';
     if (/cannot read properties|undefined is not|is not a function/i.test(raw)) {
         return 'erreur interne de synchronisation (rien n\'a été écrasé)';
     }
