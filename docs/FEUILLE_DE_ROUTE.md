@@ -18,6 +18,12 @@ grimoire a été refait en 4.46.0 (`js/ui/spells.js` de 1 334 à 452 lignes) et 
 (`js/ui/weapons.js` de 1 233 à 247 lignes ; voir `docs/ARCHITECTURE.md`). Le prochain audit se
 fera à la demande de Franck.
 
+Audit externe de Gemini (18/12/2026) vérifié point par point (journal du 18/12/2026) : suites
+faites en 4.51.2, **non publiée** (liens AideDD, mises à jour, sous-classe, limites de la base
+`supabase/limits.sql` à lancer par Franck avant de publier). Reste à décider par Franck : dossier
+`.agent/` (consignes Antigravity périmées, lues par tout agent) à mettre à jour ou supprimer, et
+ménage local (dossiers `.claude/worktrees/`, branche `master` locale).
+
 Fait en 4.46.0 (22/11/2026, publiée le 23/11/2026), d'après l'audit du
 22/11/2026 :
 - ~~Lot A, petites corrections~~ : serveur de travail réservé à l'ordinateur (et contrôle dans
