@@ -43,7 +43,8 @@ css/                    Une feuille par fonctionnalité ; toute couleur passe pa
                         fenêtre est ouverte (<html data-print="help">)
 js/
 ├── boot-theme.js       Thème et choix « Sans animation » mémorisés, posés avant le premier
-│                       affichage (pas de flash clair)
+│                       affichage (pas de flash clair) ; limite des fichiers notés par le
+│                       navigateur relevée (250 → 1000) pour les mises à jour (update.js)
 ├── main.js             Démarrage de l'application (une étape en échec n'empêche ni la barre
 │                       Gestion ni l'enregistrement), branchement de l'enregistrement automatique
 ├── version.js          Version de la page, toujours égale à celle de package.json (testé) :
@@ -106,6 +107,7 @@ js/
 │   │                   tolérante, ajout aux dégâts, pastille allumée / éteinte, repos long)
 │   ├── class-features.js  Capacités de classe calculées (Aura de protection, Touche-à-tout,
 │   │                   Défense sans armure de sous-classe) et maîtrise des armes
+│   ├── subclass-id.js  Lecture de la sous-classe enregistrée (subclassId), la seule de la fiche
 │   ├── armors.js       Tableau des armures (types, ligne d'armure) ; le calcul de CA est dans
 │   │                   character.js (computeArmorClass, armorLine), réexporté ici ; ligne écrite
 │   │                   par une entrée « Autres » (armorRowFromOther : mêmes clés qu'à la main),
@@ -314,7 +316,8 @@ js/
     ├── modal.js · autocomplete.js · cell-text.js · dom.js   (briques partagées ; openModal : onDismiss
     │                   pour demander avant de quitter sans agir ; autocomplete : mode parcourir)
     ├── boot-notices.js Avis du démarrage (mise en forme indisponible, sauvegarde illisible)
-    └── sanitize.js     Nettoyage du texte riche via DOMPurify (sans attribut data-* ni aria-*)
+    └── sanitize.js     Nettoyage du texte riche via DOMPurify (sans attribut data-* ni aria-*) ;
+                        liens des textes de règles ouverts dans un nouvel onglet
 data/spells.json        Base de sorts (chargée à la demande)
 assets/backgrounds/     Fonds d'écran WebP fournis
 dev/preview.html        Outil de capture : charge une fiche d'exemple (localhost seulement) ; sans
@@ -334,6 +337,8 @@ scripts/check.js        Garde-fous (npm run check) : syntaxe, imports, HTML sans
                         transparent, currentColor ; exception : les masques), puis les tests
 tests/                  Tests Node (npm test) ; tests/fixtures/local/ = vraies sauvegardes, non publiées
 supabase/policies.sql   Règles de sécurité de la base (inchangées depuis la v3)
+supabase/limits.sql     Limites de la base (4.51.2) : fiche de 1 Mo, nom de 120 caractères, 50 fiches
+                        par compte ; refus expliqués par friendlyError (js/cloud/sync.js)
 docs/FEUILLE_DE_ROUTE.md Feuille de route : ce qui reste à faire, décisions qui valent pour la suite
 docs/JOURNAL_DE_BORD.md Journal des sessions (« En ce moment » + une entrée par session)
 docs/CHANGELOG.md       Détail des changements, version par version
@@ -536,13 +541,13 @@ Dictionnaire « à plat », identique à la v3 (voir `js/state/schema.js`) : une
   (Paladin 6) et Touche-à-tout (Barde 2) sont comptées par `deriveCharacter` (`saves[id].aura`,
   `skills[id].jack`) et expliquées par des notes `classFeature: true` mêlées aux notes des dons
   (`classFeatureNotes`, zones `saves.<id>` et `skills.<id>`). La classe est lue par une seule fonction,
-  `classSlug` (`js/rules/identity.js`). La sous-classe est lue par `subclassId` pour `deriveCharacter`
-  (nom du menu, nom anglais, saisie libre sans accents) et tout ce qui part de `derived.subclass`, mais
-  deux lectures à part restent : `subclassOf` (`js/rules/feats.js`, nom exact sans tenir compte des
-  majuscules : dons réservés à une sous-classe, et tableau des armes sans `derived`) et
-  `spellcastingSubclass` (`js/rules/spells.js`, Chevalier occulte et Arnaqueur arcanique). Elles ne
-  donnent pas toujours le même résultat pour une saisie libre : les réunir changerait la fiche, c'est
-  donc laissé à une décision de Franck. `computeArmorClass` prend la meilleure Défense sans
+  `classSlug` (`js/rules/identity.js`). La sous-classe est lue par une seule fonction,
+  `subclassId` (`js/rules/subclass-id.js`, réexportée par `class-features.js` : nom du menu, nom
+  anglais, saisie libre sans accents, ancien HTML, mots-clés), pour `deriveCharacter` comme pour
+  `subclassOf` (`js/rules/feats.js`, dons réservés à une sous-classe, tableau des armes sans
+  `derived`) et `spellcastingSubclass` (`js/rules/spells.js`, Chevalier occulte et Arnaqueur
+  arcanique). Réunies en 4.51.2 (accord de Franck, audit du 18/12/2026) : une saisie libre est
+  reconnue partout de la même façon, et une sous-classe d'une autre classe n'est plus prise. `computeArmorClass` prend la meilleure Défense sans
   armure de `unarmoredDefenseOptions` (Barbare, Moine — bouclier permis pour La Voie du bouclier de l'Odyssée —,
   Sorcellerie draconique, Collège de la Danse).
   `weaponProficiency` dit si une arme est maîtrisée (réglage `proficiency` de `weaponConfig`, puis classe

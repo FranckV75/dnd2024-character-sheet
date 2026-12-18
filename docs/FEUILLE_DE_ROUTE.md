@@ -313,7 +313,8 @@ Pour une publication qui touche la sauvegarde ou la synchronisation (repris de l
    utilisé depuis 7 jours). Faire de même sur la tablette et l'ordinateur de Franck.
 2. Supabase (tableau de bord → Authentication → Policies, table `characters`) : RLS activé et les
    4 règles présentes (SELECT, INSERT, UPDATE, DELETE pour `authenticated`, `auth.uid() = user_id`) ;
-   sinon exécuter `supabase/policies.sql` (peut être relancé sans risque).
+   sinon exécuter `supabase/policies.sql` (peut être relancé sans risque). Limites de la base
+   (fiche de 1 Mo, 50 fiches par compte) : `supabase/limits.sql`, relançable aussi.
 3. Publier entre deux parties, tous les onglets de la fiche fermés sur tous les appareils.
 4. Après : rouvrir la fiche, puis recharger une fois environ 10 minutes plus tard (cache GitHub
    Pages). Ne jamais modifier une fiche dans un onglet ouvert avant la publication.
