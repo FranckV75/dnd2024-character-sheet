@@ -7,7 +7,7 @@
 
 import { test, describe, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { SANITIZE_CONFIGS, richTextAvailable, sanitizeRich, sanitizeRulesText } from '../js/ui/sanitize.js';
+import { SANITIZE_CONFIGS, openLinkOutside, richTextAvailable, sanitizeRich, sanitizeRulesText } from '../js/ui/sanitize.js';
 import { icon, sheetElements, RICH_FIELD } from '../js/ui/dom.js';
 import { outputValue } from '../js/ui/sheet.js';
 import { deriveCharacter } from '../js/rules/character.js';
@@ -78,6 +78,41 @@ describe('Réglages de DOMPurify', () => {
         assert.equal(calls, 202);
         sanitizeRich('texte 200');
         assert.equal(calls, 202);
+    });
+});
+
+describe('Liens des textes de règles (AideDD) : nouvel onglet', () => {
+    const fakeNode = (tagName, attrs = {}) => ({
+        tagName, attrs,
+        hasAttribute(name) { return name in this.attrs; },
+        setAttribute(name, value) { this.attrs[name] = value; }
+    });
+
+    test('Un lien s\'ouvre dans un nouvel onglet, sans donner la main à la page ouverte', () => {
+        const link = fakeNode('A', { href: 'https://www.aidedd.org/spell/fr/invisibilite' });
+        openLinkOutside(link);
+        assert.equal(link.attrs.target, '_blank');
+        assert.equal(link.attrs.rel, 'noopener noreferrer');
+    });
+
+    test('Autre balise, ou lien sans adresse : rien n\'est ajouté', () => {
+        for (const node of [fakeNode('B'), fakeNode('SPAN', { href: 'x' }), fakeNode('A'), null, undefined]) {
+            openLinkOutside(node);
+            if (node) assert.deepEqual(Object.keys(node.attrs).filter(k => k !== 'href'), []);
+        }
+    });
+
+    test('Le filtre est confié à DOMPurify après le tri des attributs', () => {
+        const hooks = [];
+        globalThis.DOMPurify = { sanitize: (html) => html, addHook: (name, fn) => hooks.push([name, fn]) };
+        sanitizeRulesText('<a href="https://www.aidedd.org/spell/fr/foulee-brumeuse">foulée brumeuse</a>');
+        // Premier DOMPurify de ce fichier à savoir poser des filtres : ils sont installés ici
+        assert.ok(hooks.some(([name, fn]) => name === 'afterSanitizeAttributes' && fn === openLinkOutside));
+    });
+
+    test('Les dons qui citent un sort par un lien existent toujours (sinon ce filtre ne sert plus)', () => {
+        const withLinks = Object.values(FEATS_DATA).filter(feat => /<a\s[^>]*href=/i.test(feat.desc ?? ''));
+        assert.ok(withLinks.length >= 1);
     });
 });
 

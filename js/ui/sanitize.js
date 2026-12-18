@@ -36,17 +36,31 @@ const STYLE_PROPS = new Set([
 /** Valeurs refusées : requêtes réseau (url, image-set, @import) et constructions dynamiques */
 const UNSAFE_VALUE = /url\s*\(|image-set|expression|var\s*\(|@import/i;
 
-let styleHookInstalled = false;
+let hooksInstalled = false;
 
 /**
- * Filtre des attributs style (installé une seule fois, au premier nettoyage, pour couvrir
- * aussi un DOMPurify chargé tardivement). Seul RICH_CONFIG autorise style : les textes de
- * règles ne sont pas concernés.
+ * Lien d'un texte de règles (sort cité dans un don, page AideDD) : ouvert dans un nouvel onglet,
+ * pour qu'un toucher en séance ne remplace jamais la fiche. Seul RULES_CONFIG garde la balise
+ * <a> : le texte riche des joueurs n'en contient jamais.
+ * @param {{tagName?: string, hasAttribute?: Function, setAttribute?: Function}} node
+ */
+export function openLinkOutside(node) {
+    if (node?.tagName !== 'A' || !node.hasAttribute?.('href')) return;
+    node.setAttribute('target', '_blank');
+    node.setAttribute('rel', 'noopener noreferrer');
+}
+
+/**
+ * Filtres de DOMPurify (installés une seule fois, au premier nettoyage, pour couvrir aussi un
+ * DOMPurify chargé tardivement) : attributs style (seul RICH_CONFIG autorise style : les textes
+ * de règles ne sont pas concernés) et liens ouverts dans un nouvel onglet.
  * @param {Object} purifier - DOMPurify
  */
-function ensureStyleHook(purifier) {
-    if (styleHookInstalled || typeof purifier.addHook !== 'function') return;
-    styleHookInstalled = true;
+function ensureHooks(purifier) {
+    if (hooksInstalled || typeof purifier.addHook !== 'function') return;
+    hooksInstalled = true;
+    // Après le tri des attributs : target et rel, posés ici, ne sont pas retirés
+    purifier.addHook('afterSanitizeAttributes', openLinkOutside);
     purifier.addHook('uponSanitizeAttribute', (_node, data) => {
         if (data.attrName !== 'style') return;
         // Élément détaché : l'analyse du style ne déclenche aucune requête
@@ -64,7 +78,7 @@ function ensureStyleHook(purifier) {
     });
 }
 
-/** Textes de règles : mise en forme simple et liens */
+/** Textes de règles : mise en forme simple et liens (ouverts dans un nouvel onglet, openLinkOutside) */
 const RULES_CONFIG = {
     ALLOWED_TAGS: ['b', 'i', 'em', 'strong', 'br', 'a', 'span'],
     ALLOWED_ATTR: ['href'],
@@ -122,7 +136,7 @@ function cacheFor(purifier, config) {
 function purify(html, config) {
     const purifier = globalThis.DOMPurify;
     if (!richTextAvailable()) return plainText(html);
-    ensureStyleHook(purifier);
+    ensureHooks(purifier);
     const text = safeText(html);
     const entries = cacheFor(purifier, config);
     if (entries.has(text)) return entries.get(text);
