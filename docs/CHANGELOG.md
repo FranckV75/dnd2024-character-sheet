@@ -3,7 +3,7 @@
 Toutes les modifications notables du projet sont documentées dans ce fichier. Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/).
 
 ## [4.51.2] - 2026-12-18 (suites de l'audit de Gemini)
-Non publiée. Audit externe (Gemini, 18/12/2026) vérifié point par point ; lot choisi par Franck
+Publiée le 18/12/2026 avec l'accord de Franck (« publie ! »). Audit externe (Gemini, 18/12/2026) vérifié point par point ; lot choisi par Franck
 (« ok go ») : ce qui sert aux joueurs ou protège la base, sans étape de build ni remaniement.
 ### Fixed
 - Liens des textes de règles (sorts cités par Affinité féerique, Affinité ombreuse, Télékinésiste,

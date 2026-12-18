@@ -12,8 +12,11 @@ en fin de session :
 
 ## En ce moment
 
-- **Prête, non publiée** : version **4.51.2** (18/12/2026, branche `v4`), suites de l'audit de
-  Gemini : liens AideDD des dons ouverts dans un nouvel onglet, limite des fichiers notés par le
+- **En ligne** : version **4.51.2**, publiée le 18/12/2026 avec l'accord de Franck (« publie ! »),
+  vérifiée en ligne (version affichée, 0 erreur console au rechargement ; au tout premier
+  chargement, juste après l'envoi, GitHub Pages a répondu 503 sur un fichier et la fiche ne s'est
+  pas montée : un rechargement a suffi, d'où la règle de publier entre deux parties). Suites de
+  l'audit de Gemini : liens AideDD des dons ouverts dans un nouvel onglet, limite des fichiers notés par le
   navigateur relevée (mises à jour), une seule lecture de la sous-classe, licence « UNLICENSED »,
   limites de la base (`supabase/limits.sql`). **Limites en place dans la base en ligne** : script
   lancé par Franck le 18/12/2026 (avertissement « destructive operations » de Supabase confirmé, dû
@@ -23,7 +26,7 @@ en fin de session :
   sign up » activé (inscription ouverte, voulu), connexions anonymes et liaison manuelle
   désactivées. URL Configuration bonne (Site URL et Redirect URLs sur le site GitHub Pages : le
   lien de confirmation ramène à la fiche). Comptes de Franck et Catherine non touchés.
-- **En ligne** : version **4.51.1**, publiée le 03/12/2026 avec l'accord de Franck (« Publie »),
+- **Avant** : version **4.51.1**, publiée le 03/12/2026 avec l'accord de Franck (« Publie »),
   vérifiée en ligne (0 erreur console) : l'aspect des objets magiques défensifs suit leur bonus à
   la CA, comme les armes (pastille « +1 », « +2 », « +5 »). Avant elle, la **4.51.0** (28/11/2026) :
   objets « Autres » magiques (cape, anneau, bracelets,
@@ -70,6 +73,11 @@ en fin de session :
   jamais le texte du livre (le dépôt est public).
 
 ### À vérifier par Franck (reste : l'iPad de Patricia)
+
+À voir sur tablette maintenant que la 4.51.2 est en ligne :
+- Un don qui cite un sort par un lien (Télépathe : « détection des pensées ») : le toucher ouvre
+  AideDD dans un nouvel onglet, la fiche reste ouverte derrière.
+- La fenêtre « Nouveautés de la version 4.51.2 » s'affiche une fois.
 
 À voir sur tablette maintenant que la 4.51.1 est en ligne (Android, PC, et iPad de Patricia) :
 - Armures : Cape de protection pastille « +1 », Bracelets de défense « +2 » (cadre doré), Robe de
@@ -196,7 +204,7 @@ Ordre décidé le 11/11/2026 (détail dans `docs/FEUILLE_DE_ROUTE.md`) :
 
 ## Sessions
 
-### 18/12/2026 — Audit de Gemini vérifié, puis 4.51.2 (non publiée)
+### 18/12/2026 — Audit de Gemini vérifié, puis 4.51.2 (publiée le 18/12/2026)
 
 - Audit externe de Gemini (`..\Ressources\Audit_GeminiCarbo_Feuille_de_Perso_DD2024.pdf`) vérifié
   point par point dans le code et à l'écran. Vrai et utile : liens AideDD qui font quitter la
