@@ -3,7 +3,7 @@
  */
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { parseVersion, isNewerVersion, appFilesToRefresh } from '../js/state/update-check.js';
 import { APP_VERSION } from '../js/version.js';
 
@@ -49,5 +49,30 @@ describe('Mises à jour', () => {
             'https://example.github.io/app/js/main.js',
             'https://example.github.io/app/css/sheet.css'
         ]);
+    });
+});
+
+describe('Mises à jour : aucun fichier oublié (limite du navigateur)', () => {
+    const root = new URL('../', import.meta.url);
+    const boot = readFileSync(new URL('js/boot-theme.js', root), 'utf8');
+    const html = readFileSync(new URL('index.html', root), 'utf8');
+    const bufferSize = Number(/RESOURCE_BUFFER_SIZE\s*=\s*(\d+)/.exec(boot)?.[1]);
+
+    /** Fichiers .js et .css de l'application (ceux que la page charge au démarrage, au plus) */
+    const countFiles = (dir, ext) => readdirSync(new URL(dir, root), { recursive: true })
+        .filter((name) => String(name).endsWith(ext)).length;
+
+    test('La limite du navigateur (250 par défaut) est relevée dès le début de la page', () => {
+        assert.ok(bufferSize >= 500, 'RESOURCE_BUFFER_SIZE');
+        assert.match(boot, /performance\.setResourceTimingBufferSize\?\.\(RESOURCE_BUFFER_SIZE\)/);
+        // Avant toute feuille de style et tout module
+        const bootAt = html.indexOf('js/boot-theme.js');
+        assert.ok(bootAt > 0 && bootAt < html.indexOf('rel="stylesheet"') && bootAt < html.indexOf('type="module"'));
+    });
+
+    test('Les fichiers de l\'application tiennent largement dans la limite relevée', () => {
+        const files = countFiles('js/', '.js') + countFiles('css/', '.css') + countFiles('data/', '.json');
+        // Avec les polices, les images et les vérifications de version d'une longue séance
+        assert.ok(files * 2 < bufferSize, `${files} fichiers pour une limite de ${bufferSize}`);
     });
 });

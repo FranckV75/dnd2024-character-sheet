@@ -6,7 +6,8 @@
 // une nouvelle page et un ancien programme. À l'ouverture et à chaque retour sur l'onglet (au plus
 // une fois par minute), la version en ligne (package.json, jamais pris en mémoire) est comparée à
 // celle de la page (js/version.js). Plus récente : la fiche est enregistrée, chaque fichier de
-// l'application déjà chargé est redemandé au site, puis la page est rechargée.
+// l'application déjà chargé est redemandé au site, puis la page est rechargée (liste notée par le
+// navigateur, dont la limite de 250 fichiers est relevée dès le début de la page : js/boot-theme.js).
 // Une seule tentative par version (mémorisée pour l'onglet) : si elle échoue, un message demande
 // de fermer puis rouvrir la fiche. Hors ligne ou site injoignable : rien ne se passe.
 // Jamais pendant qu'une fenêtre est ouverte (choix en cours) : la vérification attend le retour
