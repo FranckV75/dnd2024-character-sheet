@@ -18,8 +18,11 @@ en fin de session :
   limites de la base (`supabase/limits.sql`). **Limites en place dans la base en ligne** : script
   lancé par Franck le 18/12/2026 (avertissement « destructive operations » de Supabase confirmé, dû
   aux `DROP … IF EXISTS`), contrôle « No rows returned » : aucune fiche en ligne au-delà d'une
-  limite. Reste à Franck : vérifier que « Confirm email » est activé (Authentication → Sign In /
-  Providers → Email). L'inscription libre reste ouverte.
+  limite. Console Supabase vérifiée par Franck le même jour (Authentication → Sign In / Providers,
+  section « User Signups ») : « Confirm email » était décoché, **activé** ; « Allow new users to
+  sign up » activé (inscription ouverte, voulu), connexions anonymes et liaison manuelle
+  désactivées. URL Configuration bonne (Site URL et Redirect URLs sur le site GitHub Pages : le
+  lien de confirmation ramène à la fiche). Comptes de Franck et Catherine non touchés.
 - **En ligne** : version **4.51.1**, publiée le 03/12/2026 avec l'accord de Franck (« Publie »),
   vérifiée en ligne (0 erreur console) : l'aspect des objets magiques défensifs suit leur bonus à
   la CA, comme les armes (pastille « +1 », « +2 », « +5 »). Avant elle, la **4.51.0** (28/11/2026) :
@@ -204,7 +207,7 @@ Ordre décidé le 11/11/2026 (détail dans `docs/FEUILLE_DE_ROUTE.md`) :
   Écartés : étape de build, chargement différé, `@layer`, tests en navigateur dans la CI.
 - Décisions de Franck : lot 4.51.2 (« ok go ») ; inscription libre gardée ouverte, limites SQL
   ajoutées (1 Mo par fiche, 50 fiches par compte) et lancées par lui le jour même (contrôle :
-  0 ligne) ; « Confirm email » à vérifier par lui.
+  0 ligne) ; « Confirm email », trouvé décoché, activé par lui (section « User Signups »).
 - Reste à décider : dossier `.agent/` (consignes Antigravity de la v2.3, `trigger: always_on`) à
   mettre à jour ou supprimer ; ménage local (3 dossiers `.claude/worktrees/` dont le travail est
   déjà dans `v4`, branche locale `master` en retard de 53 commits).
