@@ -344,8 +344,6 @@ docs/JOURNAL_DE_BORD.md Journal des sessions (« En ce moment » + une entrée p
 docs/CHANGELOG.md       Détail des changements, version par version
 docs/etudes/            Études terminées (dons actifs, sous-classes), le code y renvoie
 docs/archive-v3/        Documents de la v3
-.agent/                 Ancienne configuration d'agent de la v3 (Antigravity) : rules/ et context/,
-                        à ne pas modifier (anciennes procédures workflows/ supprimées en 4.18.0)
 .claude/skills/         Procédures pour Claude Code (audit-fiche : audit complet de la fiche)
 ```
 

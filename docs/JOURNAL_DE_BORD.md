@@ -208,9 +208,9 @@ Ordre décidé le 11/11/2026 (détail dans `docs/FEUILLE_DE_ROUTE.md`) :
 - Décisions de Franck : lot 4.51.2 (« ok go ») ; inscription libre gardée ouverte, limites SQL
   ajoutées (1 Mo par fiche, 50 fiches par compte) et lancées par lui le jour même (contrôle :
   0 ligne) ; « Confirm email », trouvé décoché, activé par lui (section « User Signups »).
-- Reste à décider : dossier `.agent/` (consignes Antigravity de la v2.3, `trigger: always_on`) à
-  mettre à jour ou supprimer ; ménage local (3 dossiers `.claude/worktrees/` dont le travail est
-  déjà dans `v4`, branche locale `master` en retard de 53 commits).
+- Ménage décidé par Franck (« tout supprimer ») : dossier `.agent/` (consignes Antigravity de la
+  v2.3, `trigger: always_on`) retiré du dépôt ; 3 dossiers `.claude/worktrees/` supprimés (leur
+  travail était déjà dans `v4`) ; branche locale `master` alignée.
 
 ### 30/11/2026 — Objets magiques défensifs : aspect selon leur bonus, comme les armes (4.51.1, publiée le 03/12/2026)
 

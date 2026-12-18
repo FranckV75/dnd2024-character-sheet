@@ -21,9 +21,8 @@ fera à la demande de Franck.
 Audit externe de Gemini (18/12/2026) vérifié point par point (journal du 18/12/2026) : suites
 faites en 4.51.2, **non publiée** (liens AideDD, mises à jour, sous-classe ; limites de la base
 `supabase/limits.sql` lancées par Franck le 18/12/2026, déjà actives en ligne ; « Confirm email »
-activé par Franck le même jour, réglages d'inscription et adresses de la console vérifiés). Reste à décider par Franck : dossier
-`.agent/` (consignes Antigravity périmées, lues par tout agent) à mettre à jour ou supprimer, et
-ménage local (dossiers `.claude/worktrees/`, branche `master` locale).
+activé par Franck le même jour, réglages d'inscription et adresses de la console vérifiés). Supprimés avec l'accord de Franck (18/12/2026) : dossier
+`.agent/` (consignes Antigravity périmées) et dossiers de travail `.claude/worktrees/`.
 
 Fait en 4.46.0 (22/11/2026, publiée le 23/11/2026), d'après l'audit du
 22/11/2026 :

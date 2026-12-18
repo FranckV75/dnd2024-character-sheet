@@ -7,6 +7,8 @@ description: Audit complet de la Feuille de Personnage D&D 2024 (v4) — règles
 
 Ce skill remplace l'ancien audit de la v3, `.agent/workflows/audit.md` (Antigravity, février 2026),
 supprimé en 4.18.0 avec les autres anciennes procédures de `.agent/workflows/` (accord de Franck).
+Le dossier `.agent/` (consignes Antigravity de la v2.3) a été supprimé en entier le 18/12/2026
+(accord de Franck).
 
 Un audit regarde **tout le projet**, pas un changement. Il **ne corrige rien** : il produit un
 rapport, et Franck choisit ensuite quoi corriger (chaque correction suit le circuit habituel :
@@ -35,9 +37,7 @@ explication, captures d'écran quand c'est visuel.
   `supabase/policies.sql` et le code, pas en essayant.
 - `tests/fixtures/local/` (vraies sauvegardes de Korgul) : lecture seule, jamais citées en entier
   dans le rapport (le dépôt et les rapports peuvent devenir publics).
-- Ne pas toucher à `..\Ressources\` ni à `..\Archives\` (lecture seulement), ni
-  au dossier `.agent/` pendant l'audit. En dehors de l'audit aussi : jamais `.agent/rules/`, jamais
-  `.agent/context/`, jamais déplacer `.agent/`.
+- Ne pas toucher à `..\Ressources\` ni à `..\Archives\` (lecture seulement).
 - Navigateur : Edge **en mode invisible** (headless) avec un profil séparé, jamais de fenêtre
   visible. Pas de saisie de mot de passe.
 - Aucun push, aucun commit.
@@ -93,9 +93,9 @@ Pas de remarques de style.
    --stat`, `git rev-list --objects --all`) ; `.gitignore`. Point déjà connu : l'historique
    contient encore des PDF et de vieilles sauvegardes de Korgul (nettoyage = réécriture de
    l'historique, à ne proposer que comme option, jamais à faire pendant l'audit).
-   `.agent/workflows/` (anciennes procédures d'Antigravity) a été vidé en 4.18.0 avec l'accord de
-   Franck ; s'il réapparaît, lister chaque fichier « à supprimer » ou « à garder » (raison en une
-   ligne) et ne rien supprimer sans son accord. Jamais `.agent/rules/` ni `.agent/context/`.
+   Le dossier `.agent/` (Antigravity) a été supprimé le 18/12/2026 avec l'accord de Franck ; s'il
+   réapparaît, lister chaque fichier « à supprimer » ou « à garder » (raison en une ligne) et ne
+   rien supprimer sans son accord.
 
 ## 3. Vérification adverse
 

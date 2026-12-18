@@ -19,7 +19,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
-const IGNORED_DIRS = new Set(['.git', 'node_modules', 'assets', 'docs', '.agent', '.claude']);
+const IGNORED_DIRS = new Set(['.git', 'node_modules', 'assets', 'docs', '.claude']);
 
 function listFiles(dir, ext) {
     const out = [];
