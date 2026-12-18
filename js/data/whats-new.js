@@ -13,6 +13,15 @@
 /** @type {ReadonlyArray<{ version: string, items: ReadonlyArray<string> }>} */
 export const WHATS_NEW = Object.freeze([
     {
+        version: '4.51.2',
+        items: [
+            "Dons : le sort cité par Affinité féerique, Affinité ombreuse, Télékinésiste ou Télépathe s'ouvre maintenant dans un nouvel onglet. En séance, toucher son nom ne fait plus quitter la fiche.",
+            "Une sous-classe écrite à la main, même sans accent (College de la danse), est maintenant reconnue partout dans la fiche, et plus seulement pour certains calculs.",
+            "Compte en ligne : une fiche de plus de 1 Mo, ou une 51ᵉ fiche sur le même compte, n'est pas enregistrée en ligne, et la fiche dit pourquoi. Elle reste toujours enregistrée dans ce navigateur.",
+            "Les mises à jour de la fiche sur tablette sont encore plus sûres : aucune partie n'est oubliée en installant une nouvelle version."
+        ]
+    },
+    {
         version: '4.51.1',
         items: [
             "Armures : une cape, un anneau ou une robe magique brille maintenant selon le bonus qu'il donne à la CA, comme une arme ou une armure magique : +1, +2, puis le plus bel aspect à partir de +3.",

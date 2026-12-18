@@ -12,6 +12,12 @@ en fin de session :
 
 ## En ce moment
 
+- **Prête, non publiée** : version **4.51.2** (18/12/2026, branche `v4`), suites de l'audit de
+  Gemini : liens AideDD des dons ouverts dans un nouvel onglet, limite des fichiers notés par le
+  navigateur relevée (mises à jour), une seule lecture de la sous-classe, licence « UNLICENSED »,
+  limites de la base (`supabase/limits.sql`). Avant de publier : Franck lance `supabase/limits.sql`
+  dans le SQL Editor (le contrôle de la fin doit rendre 0 ligne) et vérifie que « Confirm email »
+  est activé (Authentication → Sign In / Providers → Email). L'inscription libre reste ouverte.
 - **En ligne** : version **4.51.1**, publiée le 03/12/2026 avec l'accord de Franck (« Publie »),
   vérifiée en ligne (0 erreur console) : l'aspect des objets magiques défensifs suit leur bonus à
   la CA, comme les armes (pastille « +1 », « +2 », « +5 »). Avant elle, la **4.51.0** (28/11/2026) :
@@ -184,6 +190,21 @@ Ordre décidé le 11/11/2026 (détail dans `docs/FEUILLE_DE_ROUTE.md`) :
    `docs/FEUILLE_DE_ROUTE.md`.
 
 ## Sessions
+
+### 18/12/2026 — Audit de Gemini vérifié, puis 4.51.2 (non publiée)
+
+- Audit externe de Gemini (`..\Ressources\Audit_GeminiCarbo_Feuille_de_Perso_DD2024.pdf`) vérifié
+  point par point dans le code et à l'écran. Vrai et utile : liens AideDD qui font quitter la
+  fiche, limite de 250 fichiers du navigateur (la page en charge 202), trois lectures de la
+  sous-classe, base sans limite. Faux ou exagéré : « 34 exports morts » (aucun code mort), sorts
+  « 457 Ko » (100 Ko envoyés, compressés), re-rendu à chaque frappe (12 ms mesurés sur un
+  Ensorceleur 12), course au cache « critique » (non démontrée, deux protections déjà là).
+  Écartés : étape de build, chargement différé, `@layer`, tests en navigateur dans la CI.
+- Décisions de Franck : lot 4.51.2 (« ok go ») ; inscription libre gardée ouverte, limites SQL
+  ajoutées (1 Mo par fiche, 50 fiches par compte), « Confirm email » vérifié par lui.
+- Reste à décider : dossier `.agent/` (consignes Antigravity de la v2.3, `trigger: always_on`) à
+  mettre à jour ou supprimer ; ménage local (3 dossiers `.claude/worktrees/` dont le travail est
+  déjà dans `v4`, branche locale `master` en retard de 53 commits).
 
 ### 30/11/2026 — Objets magiques défensifs : aspect selon leur bonus, comme les armes (4.51.1, publiée le 03/12/2026)
 

@@ -2,6 +2,35 @@
 
 Toutes les modifications notables du projet sont documentées dans ce fichier. Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/).
 
+## [4.51.2] - 2026-12-18 (suites de l'audit de Gemini)
+Non publiée. Audit externe (Gemini, 18/12/2026) vérifié point par point ; lot choisi par Franck
+(« ok go ») : ce qui sert aux joueurs ou protège la base, sans étape de build ni remaniement.
+### Fixed
+- Liens des textes de règles (sorts cités par Affinité féerique, Affinité ombreuse, Télékinésiste,
+  Télépathe) : ouverts dans un nouvel onglet, `rel="noopener noreferrer"` (`openLinkOutside`,
+  filtre DOMPurify de `js/ui/sanitize.js`). Avant, un toucher remplaçait la fiche par AideDD.
+- Mises à jour (`js/ui/update.js`) : la liste des fichiers à redemander vient du navigateur, qui
+  n'en note que 250 par défaut ; la page en charge 202. La limite est relevée à 1000 dès le début
+  de la page (`js/boot-theme.js`) ; un test échoue si l'application approche la moitié de la limite.
+### Changed
+- Une seule lecture de la sous-classe (`subclassId`, nouveau `js/rules/subclass-id.js`, réexporté
+  par `class-features.js`) pour `subclassOf` (`js/rules/feats.js` : dons réservés, Faveur de
+  mémoire magique, bonus de combat sans `derived`) et `spellcastingSubclass` (`js/rules/spells.js`).
+  Une saisie libre sans accent, en ancien HTML ou par mot-clé (« Danse ») est reconnue partout ;
+  une sous-classe d'une autre classe n'est plus prise par `subclassOf`. Menus inchangés.
+- `package.json` : licence « UNLICENSED » (aucune licence libre accordée ; était « ISC »).
+### Added
+- `supabase/limits.sql` (à lancer par Franck dans la console, relançable) : fiche de 1 Mo au plus,
+  objet JSON, nom de 1 à 120 caractères, 50 fiches par compte (déclencheur) ; contraintes
+  `NOT VALID` (les fiches en ligne ne sont pas contrôlées, une requête de contrôle le fait).
+  L'inscription libre reste ouverte (décision de Franck). Refus expliqués au joueur
+  (`friendlyError`, `js/cloud/sync.js`).
+### Écartés après vérification (voir le journal du 18/12/2026)
+- Étape de build, chargement différé, découpage du rendu de `sheet.js` (12 ms par frappe mesurés
+  sur un Ensorceleur 12), `@layer`, « 34 exports morts » (aucun code mort : tous servent dans leur
+  fichier ou aux tests), date `updated_at` posée par le serveur, renommage atomique, tests en
+  navigateur dans la CI.
+
 ## [4.51.1] - 2026-11-30 (aspect des objets magiques selon leur bonus)
 Publiée le 03/12/2026 avec l'accord de Franck (« Publie »). Demande de Franck (30/11/2026) : comme pour les armes magiques, adapter
 l'aspect des objets magiques défensifs au bonus qu'ils donnent.
