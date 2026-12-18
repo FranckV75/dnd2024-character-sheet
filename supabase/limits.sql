@@ -12,6 +12,10 @@
 -- La fiche explique ces refus au joueur (js/cloud/sync.js friendlyError) ; elle reste toujours
 -- enregistrée dans le navigateur.
 --
+-- Supabase avertit d'« opérations destructives » (à cause des DROP … IF EXISTS) : c'est normal, ils
+-- ne retirent que les limites de ce script pour les reposer ; aucune fiche n'est touchée.
+-- Lancé par Franck le 18/12/2026 (contrôle du point 5 : 0 ligne).
+--
 -- NOT VALID : les fiches déjà en ligne ne sont pas contrôlées (le script ne peut pas échouer à
 -- cause d'elles) ; chaque nouvel enregistrement l'est. Le contrôle du point 5 doit rendre 0 ligne.
 -- =============================================================================

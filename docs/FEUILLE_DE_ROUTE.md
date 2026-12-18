@@ -19,8 +19,9 @@ grimoire a été refait en 4.46.0 (`js/ui/spells.js` de 1 334 à 452 lignes) et 
 fera à la demande de Franck.
 
 Audit externe de Gemini (18/12/2026) vérifié point par point (journal du 18/12/2026) : suites
-faites en 4.51.2, **non publiée** (liens AideDD, mises à jour, sous-classe, limites de la base
-`supabase/limits.sql` à lancer par Franck avant de publier). Reste à décider par Franck : dossier
+faites en 4.51.2, **non publiée** (liens AideDD, mises à jour, sous-classe ; limites de la base
+`supabase/limits.sql` lancées par Franck le 18/12/2026, déjà actives en ligne). Reste à vérifier
+par Franck : « Confirm email » activé dans la console Supabase. Reste à décider par Franck : dossier
 `.agent/` (consignes Antigravity périmées, lues par tout agent) à mettre à jour ou supprimer, et
 ménage local (dossiers `.claude/worktrees/`, branche `master` locale).
 

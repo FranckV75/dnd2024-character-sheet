@@ -15,9 +15,11 @@ en fin de session :
 - **Prête, non publiée** : version **4.51.2** (18/12/2026, branche `v4`), suites de l'audit de
   Gemini : liens AideDD des dons ouverts dans un nouvel onglet, limite des fichiers notés par le
   navigateur relevée (mises à jour), une seule lecture de la sous-classe, licence « UNLICENSED »,
-  limites de la base (`supabase/limits.sql`). Avant de publier : Franck lance `supabase/limits.sql`
-  dans le SQL Editor (le contrôle de la fin doit rendre 0 ligne) et vérifie que « Confirm email »
-  est activé (Authentication → Sign In / Providers → Email). L'inscription libre reste ouverte.
+  limites de la base (`supabase/limits.sql`). **Limites en place dans la base en ligne** : script
+  lancé par Franck le 18/12/2026 (avertissement « destructive operations » de Supabase confirmé, dû
+  aux `DROP … IF EXISTS`), contrôle « No rows returned » : aucune fiche en ligne au-delà d'une
+  limite. Reste à Franck : vérifier que « Confirm email » est activé (Authentication → Sign In /
+  Providers → Email). L'inscription libre reste ouverte.
 - **En ligne** : version **4.51.1**, publiée le 03/12/2026 avec l'accord de Franck (« Publie »),
   vérifiée en ligne (0 erreur console) : l'aspect des objets magiques défensifs suit leur bonus à
   la CA, comme les armes (pastille « +1 », « +2 », « +5 »). Avant elle, la **4.51.0** (28/11/2026) :
@@ -201,7 +203,8 @@ Ordre décidé le 11/11/2026 (détail dans `docs/FEUILLE_DE_ROUTE.md`) :
   Ensorceleur 12), course au cache « critique » (non démontrée, deux protections déjà là).
   Écartés : étape de build, chargement différé, `@layer`, tests en navigateur dans la CI.
 - Décisions de Franck : lot 4.51.2 (« ok go ») ; inscription libre gardée ouverte, limites SQL
-  ajoutées (1 Mo par fiche, 50 fiches par compte), « Confirm email » vérifié par lui.
+  ajoutées (1 Mo par fiche, 50 fiches par compte) et lancées par lui le jour même (contrôle :
+  0 ligne) ; « Confirm email » à vérifier par lui.
 - Reste à décider : dossier `.agent/` (consignes Antigravity de la v2.3, `trigger: always_on`) à
   mettre à jour ou supprimer ; ménage local (3 dossiers `.claude/worktrees/` dont le travail est
   déjà dans `v4`, branche locale `master` en retard de 53 commits).
