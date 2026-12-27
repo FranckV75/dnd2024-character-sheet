@@ -27,7 +27,8 @@ const MIME = {
     '.jpg': 'image/jpeg',
     '.webp': 'image/webp',
     '.ico': 'image/x-icon',
-    '.woff2': 'font/woff2'
+    '.woff2': 'font/woff2',
+    '.pdf': 'application/pdf'
 };
 
 /**

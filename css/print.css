@@ -947,3 +947,47 @@ tr[data-magic="3"] .magic-gem-face {
 .help-print .help-entry-list {
     padding-left: 5mm;
 }
+
+/* Mémos de règles : une simple liste sur le papier (numéro, titre, ce qu'on y trouve) */
+.help-print .help-section-intro {
+    margin: 0 0 3mm;
+}
+
+.help-print .help-memo-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.help-print .help-memo {
+    display: block;
+    min-height: 0;
+    padding: 0 0 0.8mm;
+    border: 0;
+    background: none;
+    font-size: 11.5pt;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.help-print .help-memo-number {
+    margin-right: 2mm;
+    font-size: 10pt;
+}
+
+.help-print .help-memo-text {
+    display: inline;
+}
+
+.help-print .help-memo-title,
+.help-print .help-memo-note {
+    font-size: 11.5pt;
+}
+
+.help-print .help-memo-note::before {
+    content: " : ";
+}
+
+.help-print .help-memo-kind {
+    display: none;
+}

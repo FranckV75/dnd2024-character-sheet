@@ -13,6 +13,14 @@
 /** @type {ReadonlyArray<{ version: string, items: ReadonlyArray<string> }>} */
 export const WHATS_NEW = Object.freeze([
     {
+        version: '4.52.0',
+        items: [
+            "Le mode d'emploi a une nouvelle rubrique, « Mémos de règles » : 21 petites fiches illustrées de 3 pages, à lire, à télécharger ou à imprimer.",
+            "Elles expliquent votre tour de jeu, les bottes d'arme, les repos, les sorts, la concentration, les espèces, et ce qui a changé depuis les anciennes éditions. Chacune des douze classes a la sienne.",
+            "Chaque règle donne sa page dans le manuel. Pour les ouvrir : bouton « Mode d'emploi », puis « Mémos de règles » dans le sommaire."
+        ]
+    },
+    {
         version: '4.51.2',
         items: [
             "Dons : le sort cité par Affinité féerique, Affinité ombreuse, Télékinésiste ou Télépathe s'ouvre maintenant dans un nouvel onglet. En séance, toucher son nom ne fait plus quitter la fiche.",

@@ -2,6 +2,17 @@
 
 Toutes les modifications notables du projet sont documentées dans ce fichier. Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/).
 
+## [4.52.0] - non publiée (mémos de règles)
+Demande de Franck (21 et 27/12/2026) : ouvrir les mémos de règles depuis la fiche en ligne.
+### Added
+- Mode d'emploi : rubrique « Mémos de règles » (avant « Nouveautés »), 21 PDF de 3 pages en quatre
+  groupes (`js/data/rule-memos.js`, `assets/memos/`), ouverts dans un nouvel onglet ; adresse suivie
+  du numéro de version. À l'impression de la notice : simple liste des mémos. Ceux de
+  l'Odyssée (livres payants) sont seulement annoncés, « disponibles sur demande ».
+- `.gitignore` : les PDF restent interdits, sauf `assets/memos/<numéro>-*.pdf` ;
+  `tests/rule-memos.test.js` refuse tout autre fichier dans ce dossier.
+- Serveur de travail : les PDF sont servis comme des PDF (`scripts/serve.js`).
+
 ## [4.51.2] - 2026-12-18 (suites de l'audit de Gemini)
 Publiée le 18/12/2026 avec l'accord de Franck (« publie ! »). Audit externe (Gemini, 18/12/2026) vérifié point par point ; lot choisi par Franck
 (« ok go ») : ce qui sert aux joueurs ou protège la base, sans étape de build ni remaniement.

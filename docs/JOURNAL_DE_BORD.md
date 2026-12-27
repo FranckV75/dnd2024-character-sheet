@@ -12,6 +12,8 @@ en fin de session :
 
 ## En ce moment
 
+- **Prête, pas publiée** : version **4.52.0** (27/12/2026), rubrique « Mémos de règles » du mode
+  d'emploi, 21 PDF, dont les 12 classes. Attend l'accord de Franck pour publier.
 - **En ligne** : version **4.51.2**, publiée le 18/12/2026 avec l'accord de Franck (« publie ! »),
   vérifiée en ligne (version affichée, 0 erreur console au rechargement ; au tout premier
   chargement, juste après l'envoi, GitHub Pages a répondu 503 sur un fichier et la fiche ne s'est
@@ -203,6 +205,41 @@ Ordre décidé le 11/11/2026 (détail dans `docs/FEUILLE_DE_ROUTE.md`) :
    `docs/FEUILLE_DE_ROUTE.md`.
 
 ## Sessions
+
+### 21/12/2026 — Remontée sur le grimoire, puis série de mémos de règles
+
+- Remontée d'un ami de Franck (Magicien, autre partie) : « préparer un sort autant de fois qu'on
+  veut le lancer ». **Malentendu** : règle d'avant la 5e édition ; la fiche suit déjà 2024 (un sort
+  préparé, chaque « Lancer » dépense un emplacement). Rien à corriger dans le grimoire.
+- Mémo PDF fait pour lui, puis, à la demande de Franck, une série de 15 mémos de règles (3 pages
+  chacun, chaque règle sourcée sous la règle : DRS 5.2.1 français et Manuel des joueurs), rangés
+  hors dépôt dans `..\Mémos de règles\` (`LISEZ-MOI.md`, consignes dans `Sources\CONSIGNES.md`).
+  Idée notée : ouvrir les mémos depuis la fiche.
+- Relevé en route : le don Maître d'armes du manuel français dit « trois types d'arme », la VO
+  « un » (la fiche suit la VO) ; plusieurs pages VF déduites (photos sans numéro), signalées dans
+  les mémos. Aucun code modifié, rien publié.
+- Vérification complète (1 382 affirmations) : 9 erreurs de règle distinctes et 16 sources fausses.
+  Corrigées le 22/12/2026 dans les 15 mémos, PDF refaits ; bilan dans
+  `..\Mémos de règles\VERIFICATION.md`. Le 27/12/2026, rappels « en 2014 » retirés de sept mémos
+  (décision de Franck), puis vérification ciblée des passages modifiés : une règle fausse (Cercle de
+  la Lune et Forme sauvage, mémo 2-2) et des précisions, corrigées, PDF refaits.
+- 27/12/2026 : Franck fournit 14 pages françaises (introduction, chapitres 1, 2 et 7), rangées dans
+  `..\Ressources\Photos Manuel des joueurs FR\` et indexées. Règles des mémos concordantes. Erreur du livre p. 26 (portée longue : « Avantage » imprimé
+  au lieu de Désavantage), notée dans l'index des photos.
+  Puis six pages de sorts (p. 249 à 333), concordantes, et les numéros de page déduits confirmés par
+  Franck livre en main. Pages anglaises remplacées par les françaises dans les 12 mémos hors
+  Odyssée, PDF refaits ; la VO n'est plus citée que là où elle dit autre chose que la VF.
+  Derniers numéros déduits confirmés par Franck : plus aucune page marquée « * » dans les mémos.
+- Mémos dans la fiche (4.52.0, pas publiée) : rubrique « Mémos de règles » du mode d'emploi.
+  Décision de Franck : les mémos hors Odyssée en entier (21 avec ceux des classes), en sachant que ce qui vient seulement
+  du manuel, résumé avec nos mots, n'est pas couvert par la licence libre du SRD. Ceux de
+  l'Odyssée (livres payants) ne sont pas dans la fiche : « disponibles sur demande ».
+- Neuf mémos de classe ajoutés à la demande de Franck (Barde, Clerc, Druide, Ensorceleur, Guerrier,
+  Moine, Occultiste, Rôdeur, Roublard) : les 12 classes y sont, par ordre alphabétique (Magicien
+  3-2 → 3-7, Paladin 3-3 → 3-10). Relus par trois vérificateurs neufs : aucune règle fausse,
+  14 phrases trompeuses corrigées. Les 20 pages françaises déduites,
+  confirmées par Franck livre en main, n'ont plus de « * » (bilan : `..\Mémos de règles\VERIFICATION.md`). Mention de licence CC-BY du SRD ajoutée aux
+  mémos qui l'utilisent, « usage privé » retiré du lot 5. Seuls ces PDF sont admis dans le dépôt.
 
 ### 18/12/2026 — Audit de Gemini vérifié, puis 4.51.2 (publiée le 18/12/2026)
 

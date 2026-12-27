@@ -209,6 +209,76 @@
     margin-top: 4px;
 }
 
+/* Mémos de règles : une ligne par PDF, cible tactile de 44 px au moins */
+.modal-body .help-section-intro {
+    max-width: 68ch;
+    margin: 0 0 16px;
+}
+
+.modal-body .help-memo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.help-memo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 1px solid var(--btn-border);
+    border-radius: 8px;
+    background: linear-gradient(var(--btn-top), var(--btn-bottom));
+    color: var(--text);
+    text-decoration: none;
+}
+
+.help-memo:hover {
+    border-color: var(--accent);
+}
+
+.help-memo:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+
+.help-memo-number,
+.help-memo-kind {
+    flex: none;
+    font-family: var(--font-title);
+    font-size: 0.85rem;
+    color: var(--accent);
+}
+
+.help-memo-number {
+    min-width: 2.1rem;
+}
+
+.help-memo-kind {
+    color: var(--text-muted);
+}
+
+.help-memo-text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.help-memo-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+}
+
+.help-memo-note {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
 /* Bas de rubrique : vers la suivante (le chevron pointe à droite) */
 .modal .help-next {
     margin: 4px 0 8px;

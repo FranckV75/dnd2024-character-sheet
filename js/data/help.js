@@ -14,11 +14,13 @@
 //    le test cherche chaque texte entre « » dans le code de l'interface, et échoue si un bouton a
 //    été renommé sans que la notice suive. Ne rien mettre d'autre entre « » ;
 //  - phrases courtes, aucun mot technique, aucun texte recopié d'un livre de règles.
-// HELP_CONTENTS : ces rubriques suivies de la rubrique « Nouveautés » (une entrée par version,
-// tirée de js/data/whats-new.js ; ses entrées portent « items », une liste, au lieu de « text »).
+// HELP_CONTENTS : ces rubriques, puis « Mémos de règles » (js/data/rule-memos.js : une entrée par
+// groupe, qui porte « memos »), puis « Nouveautés » (une entrée par version, tirée de
+// js/data/whats-new.js, qui porte « items », une liste, au lieu de « text »).
 // =============================================================================
 
 import { WHATS_NEW } from './whats-new.js';
+import { RULE_MEMO_GROUPS, RULE_MEMO_INTRO, RULE_MEMO_ON_REQUEST } from './rule-memos.js';
 
 /**
  * Fichiers de l'interface qui n'ont rien à expliquer au joueur (outils partagés, protections) :
@@ -547,6 +549,14 @@ export const HELP_SECTIONS = Object.freeze([
     entries: Object.freeze(section.entries.map((entry) => Object.freeze(entry)))
 })));
 
+/** Rubrique « Mémos de règles » : les PDF à ouvrir, par groupe, puis ceux qui se demandent */
+export const HELP_MEMOS_SECTION = Object.freeze({
+    id: 'memos',
+    title: "Mémos de règles",
+    intro: RULE_MEMO_INTRO,
+    entries: Object.freeze([...RULE_MEMO_GROUPS, RULE_MEMO_ON_REQUEST])
+});
+
 /** Rubrique « Nouveautés » : ce qui a changé, version par version (la plus récente d'abord) */
 export const HELP_NEWS_SECTION = Object.freeze({
     id: 'news',
@@ -555,4 +565,4 @@ export const HELP_NEWS_SECTION = Object.freeze({
 });
 
 /** Tout le mode d'emploi, dans l'ordre du sommaire */
-export const HELP_CONTENTS = Object.freeze([...HELP_SECTIONS, HELP_NEWS_SECTION]);
+export const HELP_CONTENTS = Object.freeze([...HELP_SECTIONS, HELP_MEMOS_SECTION, HELP_NEWS_SECTION]);

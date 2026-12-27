@@ -18,3 +18,6 @@ DD2024_*.json.crdownload
 # Manuels et documents PDF (droits d'auteur), où qu'ils soient
 *.pdf
 *.PDF
+# Seule exception : les mémos de règles faits pour la fiche (js/data/rule-memos.js), nommés un par un
+# par leur numéro ; un manuel copié là par erreur reste ignoré
+!assets/memos/[1-4]-*.pdf

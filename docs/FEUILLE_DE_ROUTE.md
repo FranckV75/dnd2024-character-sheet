@@ -284,6 +284,16 @@ Détail des idées :
   Restent : Aptitude érudite du Magicien (niveau 3) ; cases de sous-classe partagées entre
   plusieurs sorts pas reliées à « Lancer » (voir la 4.42.0).
 - Grimoire : comme les objets magiques, un aspect qui monte en puissance avec le niveau du sort.
+- Petits mémos de règles dans la fiche (idée de Franck, 21/12/2026) : **prêts en 4.52.0, pas
+  encore publiés** (rubrique « Mémos de règles » du mode d'emploi). Des
+  récapitulatifs courts et sourcés, par classe et par espèce, parce que les règles ont changé en
+  2024. Né du mémo « Un sort préparé, plusieurs lancers », fait pour un ami qui préparait un sort
+  autant de fois qu'il voulait le lancer (règle d'avant la 5e édition). Série lancée le
+  21/12/2026 (accord de Franck) : hors dépôt, dans `..\Mémos de règles\` (`PDF\`, et `Sources\`
+  avec les consignes `CONSIGNES.md`, le style commun et `build.sh`) ; lots 1 (toute la table),
+  2 (magie), 3 (les 12 classes), 4 (espèces), 5 (Odyssée : pas en ligne,
+  « disponibles sur demande », décision de Franck du 27/12/2026). Chaque règle sourcée sous la règle
+  (DRS 5.2.1 français, Manuel des joueurs).
 - Explications des options (demande de Franck, 18/11/2026) : chaque bouton ou option dit en une
   phrase à quoi il sert, lisible aussi sur tablette (fait pour le grimoire en 4.40.0 et pour les
   nouveautés de la 4.41.0 ; le « Mode d'emploi » explique le reste, onglet par onglet). Revue

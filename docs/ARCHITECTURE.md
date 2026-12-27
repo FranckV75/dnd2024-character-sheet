@@ -68,6 +68,9 @@ js/
 │   ├── help.js         Textes du mode d'emploi (rubriques → entrées { title, text, files } ;
 │   │                   files = fichiers de l'interface décrits, lus par npm run notice) ; tout libellé
 │   │                   cité entre « » doit exister dans l'interface (tests/help.test.js)
+│   ├── rule-memos.js   Rubrique « Mémos de règles » du mode d'emploi : { number, title, text, file } par
+│   │                   groupe ; les PDF de assets/memos/ sont fabriqués hors du dépôt
+│   │                   (`..\Mémos de règles\`, copie par Sources\vers-la-fiche.sh)
 │   ├── whats-new.js    « Nouveautés » : 3 à 6 lignes par version, la plus récente d'abord ; une
 │   │                   entrée par version publiée (testé pour la version de version.js)
 │   ├── status-bar.js   Place de la barre du haut en caractères (STATUS_ROOM, STATUS_ROOM_OPEN,
@@ -296,7 +299,7 @@ js/
     ├── species.js · background.js   Encadré « Espèce & historique » (css/origins.css)
     ├── tools.js        Fenêtre « Choisir dans la liste » de la case Outils (css/tab-skills.css) : en tête,
     │                   « D'où viennent vos outils » et un encadré par outil donné (historique, dons)
-    ├── help.js         Fenêtre « Mode d'emploi » (sommaire, rubriques, impression de la notice)
+    ├── help.js         Fenêtre « Mode d'emploi » (sommaire, rubriques, liens des mémos, impression de la notice)
     ├── whats-new.js    Fenêtre « Nouveautés de la version X » après une mise à jour (annoncée
     │                   par update.js ; jamais par-dessus une autre fenêtre)
     ├── examples.js     Fenêtre « Essayer un personnage d'exemple » : fiche remplacée gardée dans
@@ -320,6 +323,7 @@ js/
                         liens des textes de règles ouverts dans un nouvel onglet
 data/spells.json        Base de sorts (chargée à la demande)
 assets/backgrounds/     Fonds d'écran WebP fournis
+assets/memos/           Mémos de règles (sans ceux de l'Odyssée), seuls PDF admis dans le dépôt
 dev/preview.html        Outil de capture : charge une fiche d'exemple (localhost seulement) ; sans
                         fenêtre « Nouveautés », sauf &news=<dernière version vue> ou &news=none
 dev/validation.html     Ancienne page de validation des étapes 0 à 2 (lecture d'une fiche)
