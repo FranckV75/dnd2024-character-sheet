@@ -12,9 +12,10 @@ en fin de session :
 
 ## En ce moment
 
-- **Prête, pas publiée** : version **4.52.0** (27/12/2026), rubrique « Mémos de règles » du mode
-  d'emploi, 21 PDF, dont les 12 classes. Attend l'accord de Franck pour publier.
-- **En ligne** : version **4.51.2**, publiée le 18/12/2026 avec l'accord de Franck (« publie ! »),
+- **En ligne** : version **4.52.0**, publiée le 27/12/2026 avec l'accord de Franck (« publie »),
+  vérifiée en ligne (version affichée, 21 PDF identiques à ceux de l'ordinateur, 0 erreur console) :
+  rubrique « Mémos de règles » du mode d'emploi, dont les 12 classes. Pas essayée sur une vraie tablette.
+- **Avant** : version **4.51.2**, publiée le 18/12/2026 avec l'accord de Franck (« publie ! »),
   vérifiée en ligne (version affichée, 0 erreur console au rechargement ; au tout premier
   chargement, juste après l'envoi, GitHub Pages a répondu 503 sur un fichier et la fiche ne s'est
   pas montée : un rechargement a suffi, d'où la règle de publier entre deux parties). Suites de
@@ -28,7 +29,7 @@ en fin de session :
   sign up » activé (inscription ouverte, voulu), connexions anonymes et liaison manuelle
   désactivées. URL Configuration bonne (Site URL et Redirect URLs sur le site GitHub Pages : le
   lien de confirmation ramène à la fiche). Comptes de Franck et Catherine non touchés.
-- **Avant** : version **4.51.1**, publiée le 03/12/2026 avec l'accord de Franck (« Publie »),
+- **Encore avant** : version **4.51.1**, publiée le 03/12/2026 avec l'accord de Franck (« Publie »),
   vérifiée en ligne (0 erreur console) : l'aspect des objets magiques défensifs suit leur bonus à
   la CA, comme les armes (pastille « +1 », « +2 », « +5 »). Avant elle, la **4.51.0** (28/11/2026) :
   objets « Autres » magiques (cape, anneau, bracelets,
@@ -230,7 +231,7 @@ Ordre décidé le 11/11/2026 (détail dans `docs/FEUILLE_DE_ROUTE.md`) :
   Franck livre en main. Pages anglaises remplacées par les françaises dans les 12 mémos hors
   Odyssée, PDF refaits ; la VO n'est plus citée que là où elle dit autre chose que la VF.
   Derniers numéros déduits confirmés par Franck : plus aucune page marquée « * » dans les mémos.
-- Mémos dans la fiche (4.52.0, pas publiée) : rubrique « Mémos de règles » du mode d'emploi.
+- Mémos dans la fiche (4.52.0, publiée le 27/12/2026) : rubrique « Mémos de règles » du mode d'emploi.
   Décision de Franck : les mémos hors Odyssée en entier (21 avec ceux des classes), en sachant que ce qui vient seulement
   du manuel, résumé avec nos mots, n'est pas couvert par la licence libre du SRD. Ceux de
   l'Odyssée (livres payants) ne sont pas dans la fiche : « disponibles sur demande ».

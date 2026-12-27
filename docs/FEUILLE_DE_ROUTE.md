@@ -284,8 +284,8 @@ Détail des idées :
   Restent : Aptitude érudite du Magicien (niveau 3) ; cases de sous-classe partagées entre
   plusieurs sorts pas reliées à « Lancer » (voir la 4.42.0).
 - Grimoire : comme les objets magiques, un aspect qui monte en puissance avec le niveau du sort.
-- Petits mémos de règles dans la fiche (idée de Franck, 21/12/2026) : **prêts en 4.52.0, pas
-  encore publiés** (rubrique « Mémos de règles » du mode d'emploi). Des
+- Petits mémos de règles dans la fiche (idée de Franck, 21/12/2026) : **faits en
+  4.52.0, publiée le 27/12/2026** (rubrique « Mémos de règles » du mode d'emploi). Des
   récapitulatifs courts et sourcés, par classe et par espèce, parce que les règles ont changé en
   2024. Né du mémo « Un sort préparé, plusieurs lancers », fait pour un ami qui préparait un sort
   autant de fois qu'il voulait le lancer (règle d'avant la 5e édition). Série lancée le

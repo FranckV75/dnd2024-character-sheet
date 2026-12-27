@@ -2,8 +2,8 @@
 
 Toutes les modifications notables du projet sont documentées dans ce fichier. Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/).
 
-## [4.52.0] - non publiée (mémos de règles)
-Demande de Franck (21 et 27/12/2026) : ouvrir les mémos de règles depuis la fiche en ligne.
+## [4.52.0] - 2026-12-27
+Publiée le 27/12/2026 avec l'accord de Franck (« publie »). Demande de Franck (21 et 27/12/2026) : ouvrir les mémos de règles depuis la fiche en ligne.
 ### Added
 - Mode d'emploi : rubrique « Mémos de règles » (avant « Nouveautés »), 21 PDF de 3 pages en quatre
   groupes (`js/data/rule-memos.js`, `assets/memos/`), ouverts dans un nouvel onglet ; adresse suivie
