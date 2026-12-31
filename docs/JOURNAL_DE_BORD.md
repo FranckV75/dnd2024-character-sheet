@@ -12,9 +12,9 @@ en fin de session :
 
 ## En ce moment
 
-- **Base Supabase en pause depuis le 31/12/2026** (trop peu d'activité) : à réactiver par Franck dans
-  le tableau de bord Supabase (« Resume project »). Réveil automatique passé d'une lecture tous les
-  3 jours à 6 par jour, avec l'accord de Franck ; à vérifier une fois la base réactivée.
+- **Base Supabase** : mise en pause le 31/12/2026 (sans doute trop peu d'activité), réactivée par
+  Franck le jour même. Réveil automatique passé d'une lecture tous les 3 jours à 6 par jour, avec
+  son accord ; essai réussi le 31/12/2026. Sans garantie : surveiller les mails de Supabase.
 - **En ligne** : version **4.52.0**, publiée le 27/12/2026 avec l'accord de Franck (« publie »),
   vérifiée en ligne (version affichée, 21 PDF identiques à ceux de l'ordinateur, 0 erreur console) :
   rubrique « Mémos de règles » du mode d'emploi, dont les 12 classes. Pas essayée sur une vraie tablette.
