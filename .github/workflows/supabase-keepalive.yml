@@ -1,12 +1,14 @@
 # Empêche la mise en pause du projet Supabase gratuit (après ~7 jours sans activité).
-# Tous les 3 jours, une lecture anonyme (sans rien modifier) est envoyée à la base ;
+# Toutes les 4 heures, une lecture anonyme (sans rien modifier) est envoyée à la base
+# (Supabase conseille quelques requêtes par jour, sans garantie ; un passage tous les 3 jours
+# n'a pas empêché la pause du 31/12/2026) ;
 # elle vérifie aussi que cette lecture ne voit aucune fiche (fiches privées, règles RLS).
 # La clé utilisée est la clé publique, déjà présente dans js/cloud/client.js (v4).
 name: Supabase keep-alive
 
 on:
   schedule:
-    - cron: '17 6 */3 * *'   # tous les 3 jours, vers 7h-8h (heure de Paris)
+    - cron: '17 */4 * * *'   # toutes les 4 heures, 6 fois par jour (GitHub peut avoir du retard)
   workflow_dispatch:          # lancement manuel possible depuis l'onglet Actions
 
 permissions:

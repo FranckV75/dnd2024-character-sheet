@@ -12,6 +12,9 @@ en fin de session :
 
 ## En ce moment
 
+- **Base Supabase en pause depuis le 31/12/2026** (trop peu d'activité) : à réactiver par Franck dans
+  le tableau de bord Supabase (« Resume project »). Réveil automatique passé d'une lecture tous les
+  3 jours à 6 par jour, avec l'accord de Franck ; à vérifier une fois la base réactivée.
 - **En ligne** : version **4.52.0**, publiée le 27/12/2026 avec l'accord de Franck (« publie »),
   vérifiée en ligne (version affichée, 21 PDF identiques à ceux de l'ordinateur, 0 erreur console) :
   rubrique « Mémos de règles » du mode d'emploi, dont les 12 classes. Pas essayée sur une vraie tablette.
@@ -206,6 +209,13 @@ Ordre décidé le 11/11/2026 (détail dans `docs/FEUILLE_DE_ROUTE.md`) :
    `docs/FEUILLE_DE_ROUTE.md`.
 
 ## Sessions
+
+### 31/12/2026 — Réveil automatique de Supabase
+
+- Base mise en pause par Supabase malgré le réveil automatique : la tâche marchait (13 passages
+  réussis du 22/11 au 28/12), mais une lecture tous les 3 jours était sans doute trop peu.
+- Décision de Franck : 6 passages par jour, gratuit mais sans garantie de Supabase ; seule l'offre
+  payante exclut toute pause. Aucun changement de la fiche, donc pas de nouvelle version.
 
 ### 21/12/2026 — Remontée sur le grimoire, puis série de mémos de règles
 

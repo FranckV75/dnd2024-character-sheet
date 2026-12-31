@@ -393,8 +393,8 @@ docs/archive-v3/        Documents de la v3
 - Fond d'écran d'une fiche importée depuis un fichier : une image d'un autre site n'est pas chargée
   (sauf si l'appareil la connaît déjà) et la fiche prend le fond de l'appareil, pour que l'adresse ne
   soit pas chargée plus tard (autre onglet, fiche en ligne) ; le joueur peut l'ajouter depuis « Fonds ».
-- Le contrôle automatique `.github/workflows/supabase-keepalive.yml` vérifie aussi, tous les
-  3 jours, qu'une lecture sans connexion ne voit aucune fiche (règles RLS actives).
+- Le contrôle automatique `.github/workflows/supabase-keepalive.yml` vérifie aussi, toutes les
+  4 heures, qu'une lecture sans connexion ne voit aucune fiche (règles RLS actives).
 
 ## Plusieurs onglets dans le même navigateur
 
